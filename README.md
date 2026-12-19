@@ -1,8 +1,8 @@
 # ATBM6031 Wi-Fi driver for Tanix TX1 / ARES Lite
 
-> **Status: private development repository — not a public release.**
+> **Experimental release candidate:** [v0.1.0-rc.1](https://github.com/unknown3228/atbm6031-tanix-tx1/releases/tag/v0.1.0-rc.1)
 >
-> This repository is being prepared to document and maintain the ATBM6031 SDIO Wi-Fi driver work for Tanix TX1 / ARES Lite running Linux 7.2.3 (aarch64).
+> ATBM6031 SDIO Wi-Fi driver integration for Tanix TX1 / ARES Lite, Linux 7.2.3 (aarch64).
 
 ## Project status
 
@@ -62,25 +62,17 @@ Target-device tests are performed using autonomous scripts from USB/SD media, wi
 
 Source analysis, patching, and cross-compilation are performed on the Linux build PC. Keep candidate module versions separate; do not overwrite earlier candidates.
 
-## Repository contents and release gate
+## Release package
 
-This repository is being staged. The complete corresponding modified driver source, exact upstream revision, and provenance / redistribution terms for the embedded Lite firmware still need to be verified.
+Download `atbm6031-tanix-tx1-v0.1.0-rc.1.tar.gz` from the [release page](https://github.com/unknown3228/atbm6031-tanix-tx1/releases/tag/v0.1.0-rc.1). It contains the tested driver and libarc4 modules, checksums, corresponding source, build notes and license notices. GitHub's automatically generated source archives contain the repository documentation. The driver source is in the attached package.
 
-**No top-level license is declared yet.** The module's `MODULE_LICENSE("GPL")` metadata alone does not establish the license of every source file or the embedded firmware. Do not add a guessed license or publish binaries / firmware until provenance and redistribution permissions are confirmed.
+Archive SHA-256: `c391839c185fe95861f76d1d91135f9f6bc9df8829e0661cfa336787b71faaaf`
 
-Before a public release:
-1. add the complete corresponding source for the exact tested binary;
-2. identify the upstream repository and exact commit / source provenance;
-3. verify the license of the driver source and embedded firmware separately;
-4. remove device-specific identifiers and private raw logs;
-5. document reproducible build steps and test evidence.
+## Source and licensing
 
-## Current release classification
+The driver is based on [OpenIPC/atbm_60xx](https://github.com/OpenIPC/atbm_60xx) at `70d6dec035e6cbe701ec552b0e17d36b0d879c69`. The package preserves individual source notices and includes the upstream MIT and GPL version 2 license texts. The embedded firmware bytes match the upstream Lite SDIO header at that revision. Independent vendor confirmation of firmware redistribution terms is unavailable.
 
-- GitHub visibility: **Private**
-- Release tag: none
-- Public release: **not authorized / not ready**
-- Working candidate: tested, but not fully qualified for long-term stability
+The release is experimental. Early SDIO discovery after reboot remains unreliable, and long-duration stability and suspend/resume remain unqualified.
 
 ## Historical project record
 
@@ -88,4 +80,4 @@ The development history spans multiple ChatGPT conversations titled **“Уст�
 
 ## Language
 
-The main project documentation is being prepared in English and Russian. See `README-RU.md` when added.
+This page is in English.
